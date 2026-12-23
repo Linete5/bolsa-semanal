@@ -1,0 +1,320 @@
+{
+ "semana": "14-18 dic 2026",
+ "cierre": "viernes 18 de diciembre de 2026",
+ "titular": "Wall Street rebota con fuerza tras Oracle; Europa y el IBEX se quedan planos",
+ "entradilla": "Semana de rebote en EE. UU.: el S&P 500 sube un 3,3 % y el Nasdaq un 5,5 %, después de que Oracle y Micron calmaran el miedo a la IA. Europa y el IBEX se quedan planos, con el BCE subiendo tipos por tercera vez este año. El índice del miedo (VIX) cae un 25 %, hasta 17,4.",
+ "macro": {
+  "noticias": [
+   {
+    "titulo": "Oracle presenta resultados",
+    "cuando": "lunes 14",
+    "que": "Ventas de 22.100 millones de dólares, un 38 % más que hace un año y por encima de los 21.300 esperados. La acción sube entre un 9 % y un 10 % el martes ([CryptoBriefing](https://cryptobriefing.com/oracle-rallies-strong-fiscal-q2-results/)). La parte negativa: sigue quemando caja por su enorme inversión en centros de datos ([Stocktwits](https://stocktwits.com/news-articles/markets/equity/orcl-pares-some-after-hours-gains-on-heavy-capex-rising-debt-cfo-warns-margins-will-face-near-term-pressure-despite-strong-demand/cN5UjhWRaGG)).",
+    "efecto": "Era la gran prueba del miedo a la IA de la semana pasada y la superó. Respiran las tecnológicas ligadas a la IA: Nvidia, Alphabet y Broadcom."
+   },
+   {
+    "titulo": "Micron, récord pero cae",
+    "cuando": "jueves 17",
+    "que": "Factura 63.610 millones de dólares (+366 %) y supera lo esperado, pero cae en el mercado fuera de horas tras su previsión ([StockAnalysis](https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/)).",
+    "efecto": "Señal de que el mercado ya exige mucho a los chips de memoria tras triplicar en el año: no basta con batir previsiones."
+   },
+   {
+    "titulo": "El BCE sube tipos",
+    "cuando": "jueves 17",
+    "que": "Tercera subida del año: el tipo de depósito pasa al 2,75 % desde el 23 de diciembre ([Euronews](https://es.euronews.com/video/2026/12/17/el-bce-sube-tipos-por-tercera-vez-en-2026-por-la-inflacion-del-choque-energetico)). El motivo es la inflación por la energía; el mercado espera una subida más, al 3,00 %, a mediados de 2027 ([CaixaBank Research](https://www.caixabankresearch.com/es/publicaciones/notas-breves-actualidad-economica-y-financiera/observatorio-bancos-centrales/bce-87)). Fue la última reunión de Lagarde; Pablo Hernández de Cos la sustituirá en febrero.",
+    "efecto": "Tipos más altos ayudan al margen de los bancos (Santander, UniCredit) pero frenan la economía europea; por eso Europa no ha acompañado el rebote de EE. UU."
+   },
+   {
+    "titulo": "Banco de Inglaterra, sorpresa",
+    "cuando": "jueves 17",
+    "que": "Mantiene los tipos en el 4,00 % cuando la mayoría esperaba una subida al 4,25 % ([Morningstar](https://global.morningstar.com/es/economia/el-bce-sube-tipos-y-aumenta-de-las-previsiones-de-inflacin)).",
+    "efecto": "Primer banco central grande que frena las subidas: señal de que el ciclo de endurecimiento podría estar cerca de su fin."
+   },
+   {
+    "titulo": "Datos de EE. UU.",
+    "cuando": "",
+    "que": "Las ventas minoristas de noviembre, planas, como se esperaba ([Census Bureau](https://www.census.gov/retail/sales.html?os=0)). Los precios industriales suben un 5,7 % interanual, menos del 5,9 % previsto ([Political](https://political.org/2026/12/15/producer-price-inflation-slows-to-5-7-in-november-but-core-measure-runs-hotter-than-expected/)), aunque la parte subyacente sale más alta de lo esperado.",
+    "efecto": "El consumidor aguanta y la inflación de origen baja un poco: no cambia mucho las cuentas de la Fed, que no se reúne hasta el 27 de enero."
+   }
+  ],
+  "resultado": "el S&P 500 sube un 3,3 % y el Nasdaq un 5,5 %, recuperando casi todo lo perdido la semana anterior. El IBEX cae un 0,2 % y el Stoxx 600 europeo se queda plano. El índice del miedo (VIX) cae un 25 %: el mercado está bastante más tranquilo.",
+  "proxima_titulo": "Qué viene esta semana (21-24 de diciembre)",
+  "proxima": [
+   "**Semana corta por Navidad**, con los mercados cerrados el día 25 y poco volumen: los movimientos pueden exagerarse con poco dinero.",
+   "**El “rally de Santa Claus”:** desde 1950, el S&P 500 ha subido de media un 1,3 % en los últimos cinco días del año y los dos primeros de enero ([Stock Trader’s Almanac vía ARY](https://arynews.tv/stock-trends-u-s-markets-show-positive-momentum)). Es una tendencia histórica, no una garantía.",
+   "Pocos datos importantes: el mercado mirará más a la IA y al petróleo que a la macro."
+  ],
+  "previsiones": {
+   "corto": "el rebote ha devuelto al S&P 500 por encima de los 7.300 puntos, pero menos de la mitad de las empresas de EE. UU. (47 %) están por encima de su media de 200 sesiones: la subida la tiran pocas, sobre todo tecnológicas. Con la Fed parada hasta el 27 de enero y la estacionalidad a favor, el escenario más probable es un final de año tranquilo; el riesgo sigue siendo un nuevo susto con la IA.",
+   "medio": "sin cambios respecto a la semana pasada. Los grandes bancos ven el S&P 500 entre 7.800 (Bank of America) y 9.000 (Deutsche Bank) a final de 2027, con una media de unos 8.600 ([FourWeekMBA](https://fourweekmba.com/ai-wall-streets-2027-sp-500-targets-run-from-7800-to-9000/)): alrededor de un +18 % desde el cierre del viernes. Para el IBEX, Bankinter ve un +16 % y Singular Bank un +15,5 % ([DailyForex](https://es.dailyforex.com/stock-market-today/2026/12/pronostico-del-ibex-35-para-2027-mantiene-perspectivas-favorables/252447)). Estos objetivos aciertan poco: sirven para medir el ánimo del mercado, no para predecirlo.",
+   "largo": "Vanguard espera solo un 5-8 % anual para la bolsa de EE. UU. en los próximos 3-5 años y ve más potencial en Europa ([Webull/Vanguard](https://www.webull.com/news/16037411886670848)), porque las grandes tecnológicas ya cotizan caras."
+  },
+  "filtro": "el rebote ha sido estrecho, así que el corto plazo se llena de valores defensivos (supermercados de descuento, eléctricas, telecos) que suben sin hacer ruido. En el largo plazo siguen mandando la calidad a buen precio y las tecnológicas castigadas que ya han empezado a girar, como Broadcom."
+ },
+ "mercado": {
+  "lectura": "en EE. UU. el índice sube, pero menos de la mitad de las empresas están en tendencia alcista; el rebote lo han tirado las grandes tecnológicas. España y Europa están más sanas por dentro aunque esta semana no se hayan movido.",
+  "sectores": "comunicación (+3,8 %) y tecnología (+3,0 %) lideran; industria, inmobiliario y salud, planos. Los más castigados son financiero (−5,5 %), consumo cíclico (−4,2 %), energía (−3,9 %) y materiales (−2,6 %). La caída de los bancos regionales de EE. UU. explica que la mayoría de las empresas en sobreventa sean financieras."
+ },
+ "plazos": {
+  "corto": {
+   "criterio": "solo análisis técnico: tendencia, retrocesos a medias, rupturas, MACD, cruces de medias y fuerza frente a su índice, con RSI ≤ 72. Esta semana pasan **117 empresas**, demasiadas para que todas sean interesantes, así que la tabla muestra solo las **40 con mejor nota**. Con el rebote concentrado en las tecnológicas grandes, lo que aparece aquí son sobre todo valores defensivos (eléctricas, consumo básico, salud) que llevan semanas subiendo con poco ruido. La columna “Fuerza relativa” es lo que ha subido en 3 meses por encima de su índice."
+  },
+  "medio": {
+   "criterio": "55 % técnico y 45 % valoración y crecimiento. Se exige PEG entre 0,15 y 1,5, nota fundamental de al menos 4, nota técnica de al menos 2, ventas que no caigan, sin pérdidas y RSI ≤ 70. Pasan **30 empresas** (el máximo). Ojo con los BPA disparados (Churchill Downs, Phillips 66, Corebridge): comparan con un año malo."
+  },
+  "largo": {
+   "criterio": "calidad del negocio (60 %), valoración (25 %) y tendencia de fondo (15 %), con una nota sobre 100. Requisitos mínimos: nota de al menos 70, ROE entre el 12 % y el 100 %, margen operativo de al menos el 10 %, caja libre positiva, deuda por debajo de 1,5 veces el patrimonio, PER futuro por debajo de 25 (15 para bancos y aseguradoras), ventas sin caer y más de 2.000 millones de capitalización; como máximo 6 por sector. Pasan **36 empresas**. Como la semana pasada, hay dos grupos: materias primas muy rentables pero cíclicas (petróleo, oro, aluminio) y empresas de calidad muy castigadas en bolsa (Intuit, Netflix, Reddit)."
+  }
+ },
+ "fichas": {
+  "OLLI": {
+   "actividad": "tiendas de saldos",
+   "porque": "la única de las 10 con resumen técnico de compra fuerte y RSI todavía cómodo (58). Sube un 24 % en 3 meses, 30 puntos más que su índice, con ventas creciendo un 11 % y un 16 % de recorrido según 16 analistas. Las tiendas de saldos suelen ganar clientes cuando el consumidor aprieta el cinturón.",
+   "riesgos": "sigue un 18 % por debajo de su máximo anual y es volátil (43 %). Su PEG (1,9) no es barato.",
+   "vigilar": "soporte en la media de 20 (94,45 $); invalidación por debajo de 90,04 $; máximo anual en 119,51 $."
+  },
+  "COST": {
+   "actividad": "grandes almacenes por suscripción",
+   "porque": "la tendencia más estable de la lista: volatilidad de solo el 20 %, +19 % en 3 meses y +25 % en 12. BPA +26 % y ROE del 36 %. Está apoyada justo en su media de 50 sesiones, un punto de entrada técnico clásico.",
+   "riesgos": "es cara (PER futuro de 41,5, PEG de 3,4) y los analistas solo le ven un 7 % de recorrido.",
+   "vigilar": "soporte en la media de 50 (1.027,34 $); invalidación por debajo de 1.001,78 $; superar la media de 20 (1.068,26 $) reactivaría la subida."
+  },
+  "UPS": {
+   "actividad": "paquetería",
+   "porque": "+18 % en 3 meses, PER futuro de 13,6 y un dividendo del 6 %, el más alto de las 10. También apoyada en su media de 50.",
+   "riesgos": "el BPA cae un 12 %, la deuda es el doble de su patrimonio y los analistas solo le ven un 5 % de recorrido. Un dividendo tan alto a veces anticipa un recorte.",
+   "vigilar": "soporte en la media de 50 (107,09 $); invalidación por debajo de 104,26 $; resistencia en la media de 20 (112,02 $)."
+  },
+  "PHIA.AS": {
+   "actividad": "equipos médicos",
+   "porque": "la mejor europea del corto plazo: +21 % en 3 meses, a un 6 % de su máximo anual, caja libre del 7,1 % de su valor y dividendo del 3,2 %.",
+   "riesgos": "el BPA cae un 85 %, dato distorsionado por partidas extraordinarias, pero que conviene mirar; las ventas apenas crecen (+2 %) y los analistas (recomendación media: mantener) solo le ven un 3 %.",
+   "vigilar": "soporte en la media de 50 (25,73 €); invalidación por debajo de 25,34 €."
+  },
+  "TRE.MC": {
+   "actividad": "ingeniería de plantas energéticas",
+   "porque": "la española del corto plazo. +12 % en el último mes con 1,6 veces el volumen normal, resumen técnico de compra, PER futuro de 10 y recomendación media de compra fuerte con un 22 % de recorrido (9 analistas).",
+   "riesgos": "las ventas caen un 6 %, el margen es fino (5 %), la deuda es 1,9 veces el patrimonio y es muy volátil (49 %). El PEG de 0,27 está cerca de lo que suele ser un dato distorsionado.",
+   "vigilar": "soporte en la media de 20 (32,02 €); invalidación por debajo de 31,76 €; máximo anual en 36,96 €."
+  },
+  "VFC": {
+   "actividad": "ropa y calzado (The North Face, Vans)",
+   "porque": "la nota técnica más alta de las 117 (10 sobre 10): +41 % en 3 meses, 47 puntos por encima de su índice. PER futuro de 12,9, PEG de 0,62 y BPA +48 %: una recuperación en marcha. Acaba de retroceder hasta su media de 200 sesiones.",
+   "riesgos": "ha caído un 12 % en el último mes y el resumen técnico está en venta; las ventas aún caen (−4 %) y la deuda es 2,5 veces el patrimonio.",
+   "vigilar": "la media de 200 (16,74 $) es la línea clave: perderla invalidaría la idea; resistencia en la media de 50 (18,78 $)."
+  },
+  "WING": {
+   "actividad": "cadena de restaurantes de alitas",
+   "porque": "el mayor rebote de las 10: +47 % en 3 meses tras caer un 36 % en el año, con resumen técnico de compra y un 24 % de recorrido según 26 analistas.",
+   "riesgos": "sigue un 44 % por debajo de su máximo, es la más volátil de la lista (64 %) y es cara (PER futuro de 30). Patrimonio negativo por recompras de acciones.",
+   "vigilar": "soporte en la media de 20 (155,31 $); invalidación por debajo de 139,88 $."
+  },
+  "AHR": {
+   "actividad": "residencias y centros sanitarios",
+   "porque": "en máximos anuales con resumen técnico de compra fuerte, +36 % en 12 meses y ventas +29 %. Sector con viento de cola por el envejecimiento de la población.",
+   "riesgos": "RSI de 68, al borde de la sobrecompra. Su PER (70) parece carísimo, pero en las inmobiliarias cotizadas (REIT) se mira el flujo de caja de las rentas, no el beneficio contable.",
+   "vigilar": "soporte en la media de 20 (60,86 $); invalidación por debajo de 60,47 $."
+  },
+  "VZ": {
+   "actividad": "telecomunicaciones",
+   "porque": "valor refugio en máximos anuales: +31 % en 12 meses, resumen técnico de compra fuerte, PER futuro de 9,4 y dividendo del 5,8 %.",
+   "riesgos": "RSI de 68, apenas crece (ventas +2 %), deuda 1,8 veces el patrimonio y los analistas no le ven recorrido (0 %).",
+   "vigilar": "soporte en la media de 20 (47,88 $); invalidación por debajo de 47,89 $; máximo anual en 50,66 $."
+  },
+  "WEC": {
+   "actividad": "eléctrica y gas (EE. UU.)",
+   "porque": "la más tranquila de todas (volatilidad del 17 %), +12 % en 3 meses, BPA +42 % y dividendo del 3,6 %. Apoyada en su media de 50.",
+   "riesgos": "caja libre negativa por su gran inversión en redes y deuda 1,5 veces el patrimonio; los analistas solo le ven un 7 %. Las eléctricas sufren cuando suben los tipos.",
+   "vigilar": "soporte en la media de 50 (114,11 $); invalidación por debajo de 111,10 $."
+  },
+  "UTHR": {
+   "actividad": "fármacos para la hipertensión pulmonar",
+   "porque": "la mejor nota del medio plazo. Muy rentable (margen operativo del 39 %), PER futuro de 17,8, resumen técnico de compra y un 26 % de recorrido según 16 analistas. Sube un 14 % en 3 meses, 20 puntos más que su índice.",
+   "riesgos": "el BPA cae un 20 % y las ventas solo crecen un 4 %: depende mucho de pocos fármacos y de los ensayos clínicos.",
+   "vigilar": "soporte en la media de 20 (559,80 $), justo en el precio; invalidación por debajo de 523,58 $; resistencia en la media de 50 (568,84 $)."
+  },
+  "CCL": {
+   "actividad": "cruceros",
+   "porque": "repite como destacada. Resumen técnico de compra fuerte, +41 % en 3 meses, PER futuro de 10,2, PEG de 0,76 y ROE del 24 %. La bajada del petróleo le abarata el combustible.",
+   "riesgos": "deuda 1,8 veces el patrimonio y volatilidad alta (50 %). Royal Caribbean, en el corto plazo, es la misma apuesta.",
+   "vigilar": "soporte en la media de 20 (28,85 $); invalidación por debajo de 29,14 $; máximo anual en 33,28 $."
+  },
+  "RL": {
+   "actividad": "moda y lujo",
+   "porque": "BPA +47 %, ROE del 40 %, PEG de 0,81 y un 14 % de recorrido según 17 analistas. Esta semana la media de 50 ha cruzado por encima de la de 200 (cruce dorado) y el precio ha rebotado en ella con 1,6 veces el volumen normal.",
+   "riesgos": "está a solo un 5 % de su máximo anual y el resumen técnico es neutral; el lujo depende del consumidor de rentas altas.",
+   "vigilar": "soporte en la media de 50 (388,42 $); invalidación por debajo de 364,15 $; superar la media de 20 (391,46 $) confirmaría el rebote."
+  },
+  "APPF": {
+   "actividad": "software para gestores inmobiliarios",
+   "porque": "crecimiento de calidad a buen precio: ventas +19 %, BPA +39 %, PEG de 0,29, ROE del 31 % y casi sin deuda. Un 21 % de recorrido según los analistas.",
+   "riesgos": "solo la siguen 8 analistas, cae un 9 % en 12 meses y su PER futuro (24,5) no es bajo. Volatilidad del 46 %.",
+   "vigilar": "soporte en la media de 20 (209,42 $); invalidación por debajo de 195,99 $; resistencia en la media de 50 (213,37 $)."
+  },
+  "EDEN.PA": {
+   "actividad": "vales de comida y pagos para empresas",
+   "porque": "la más barata de las 10: PER futuro de 10,5, caja libre del 17,6 % de su valor al año y dividendo del 5,4 %. Un 21 % de recorrido según 16 analistas.",
+   "riesgos": "cae un 11 % en 3 meses y un 19 % desde su máximo; el BPA baja un 6 % y pesa el riesgo regulatorio sobre sus comisiones en Francia.",
+   "vigilar": "soporte en la media de 200 (23,98 €); invalidación por debajo de 23,50 €."
+  },
+  "TOST": {
+   "actividad": "software y terminales de cobro para restaurantes",
+   "porque": "el mayor crecimiento de las 10: ventas +21 % y BPA +80 %, con PEG de 0,33 y un 20 % de recorrido según 29 analistas.",
+   "riesgos": "margen operativo fino (7 %), resumen técnico de venta y volatilidad del 46 %.",
+   "vigilar": "soporte en la media de 200 (30,07 $); invalidación por debajo de 29,97 $; superar la media de 50 (33,18 $) mejoraría la señal."
+  },
+  "KBR": {
+   "actividad": "ingeniería y servicios para gobiernos",
+   "porque": "PER futuro de 8,7, ROE del 27 %, +9 % en el último mes y un 29 % de recorrido según los analistas.",
+   "riesgos": "su PEG (0,22) está cerca de lo que suele ser un dato distorsionado; cae un 15 % en 12 meses, la deuda es 1,6 veces el patrimonio y solo la siguen 7 analistas.",
+   "vigilar": "está justo sobre su media de 200 (35,73 $): mantenerla es clave; invalidación por debajo de 33,58 $."
+  },
+  "PFGC": {
+   "actividad": "distribución de alimentos a restaurantes",
+   "porque": "+21 % en 3 meses, resumen técnico de compra, BPA +37 % y PER futuro de 16,8, con un 16 % de recorrido según los analistas. Negocio estable y poco ligado a la IA.",
+   "riesgos": "margen muy fino (1 %, normal en distribución), ROE bajo (8 %) y deuda 1,6 veces el patrimonio.",
+   "vigilar": "soporte en la media de 20 (110,97 $); invalidación por debajo de 106,78 $; máximo anual en 116,65 $."
+  },
+  "GWW": {
+   "actividad": "suministros industriales",
+   "porque": "calidad muy alta (ROE del 52 %), +41 % en 12 meses, resumen técnico de compra y volatilidad baja (25 %).",
+   "riesgos": "es la más cara de las 10 (PER futuro de 27,3, PEG de 1,46), los analistas solo le ven un 5 % y el BPA +103 % compara con un año flojo.",
+   "vigilar": "soporte en la media de 20 (1.426,05 $), justo en el precio; invalidación por debajo de 1.365,60 $; máximo anual en 1.502,61 $."
+  },
+  "OKE": {
+   "actividad": "gasoductos y oleoductos",
+   "porque": "ventas +44 % y BPA +43 %, dividendo del 4,8 %, PER futuro de 14,7 y un 13 % de recorrido según 21 analistas. Esta semana, 1,5 veces el volumen normal.",
+   "riesgos": "caja libre baja (1,4 % de su valor) y ligada a la energía, aunque cobra por volumen transportado más que por precio.",
+   "vigilar": "soporte en la media de 20 (88,75 $); invalidación por debajo de 84,84 $; resistencia en la media de 50 (89,86 $)."
+  },
+  "AVGO": {
+   "actividad": "chips y software para centros de datos",
+   "porque": "repite como la más completa. Ventas +97 %, BPA +84 %, margen operativo del 52 % y PER futuro de 12,7. Los 47 analistas que la siguen le ven un 28 % de recorrido. Ha hecho lo que pedíamos la semana pasada: ha recuperado su media de 200 sesiones y el resumen técnico pasa a compra fuerte (+10 % en el mes).",
+   "riesgos": "sigue un 19 % por debajo de su máximo, es volátil (50 %) y el RSI (67) se acerca a la sobrecompra. Depende del gasto en IA.",
+   "vigilar": "soporte en la media de 200 (367,51 $); invalidación por debajo de 354,36 $; máximo anual en 479,94 $."
+  },
+  "INTU": {
+   "actividad": "software fiscal y contable (TurboTax, QuickBooks)",
+   "porque": "la nota más alta entre las tecnológicas (85). Una empresa de calidad (ROE del 26 %, margen del 30 %, BPA +63 %) a un PER futuro de solo 10,7 y con una caja libre del 9,5 % de su valor. Un 28 % de recorrido según 32 analistas.",
+   "riesgos": "la acción ha caído un 57 % en 12 meses: el mercado teme que la IA le quite negocio. Sigue un 17 % por debajo de su media de 200 y es muy volátil (53 %). Es una apuesta a que ese miedo es exagerado.",
+   "vigilar": "soporte en la media de 20 (275,38 $); invalidación por debajo de 256,40 $; recuperar la media de 50 (309,80 $) sería la primera señal de giro."
+  },
+  "HQY": {
+   "actividad": "cuentas de ahorro sanitario (EE. UU.)",
+   "porque": "nueva entre las destacadas. Resumen técnico de compra fuerte, BPA +46 %, margen del 28 % y PER futuro de 17,4; recomendación media de compra fuerte con un 24 % de recorrido (15 analistas).",
+   "riesgos": "su PEG (0,16) está en el límite de lo que suele ser un dato distorsionado y su ROE (13 %) apenas pasa el mínimo. Parte de sus ingresos son intereses del dinero que custodia: si bajan los tipos, gana menos.",
+   "vigilar": "soporte en la media de 50 (98,92 $); invalidación por debajo de 92,13 $; máximo anual en 108,84 $."
+  },
+  "NBIX": {
+   "actividad": "fármacos neurológicos",
+   "porque": "ventas +41 %, PER futuro de 13,2, casi sin deuda y caja libre del 6,2 %. Recomendación media de compra fuerte con un 29 % de recorrido (28 analistas).",
+   "riesgos": "el BPA cae un 4 % y su PEG (2,9) no es barato; como toda farmacéutica, depende de pocos fármacos y de los ensayos clínicos.",
+   "vigilar": "soporte en la media de 50 (157,35 $); invalidación por debajo de 149,08 $; resistencia en la media de 20 (165,16 $)."
+  },
+  "EOG": {
+   "actividad": "petróleo y gas",
+   "porque": "nota de 100 sobre 100 por segunda semana: PER futuro de 8,5, deuda del 25 %, caja libre del 7,6 % y dividendo del 3,2 %.",
+   "riesgos": "depende del petróleo, que sigue débil, y el resumen técnico está en venta. ConocoPhillips es la misma apuesta: no conviene contarlas como dos ideas.",
+   "vigilar": "está justo sobre su media de 200 (141,21 $): perderla sería mala señal; invalidación por debajo de 134,31 $."
+  },
+  "COP": {
+   "actividad": "petróleo y gas",
+   "porque": "la otra petrolera de calidad: PER futuro de 11,7, caja libre del 7,5 %, dividendo del 2,9 % y un 19 % de recorrido según 29 analistas.",
+   "riesgos": "los mismos que EOG; resumen técnico de venta.",
+   "vigilar": "soporte en la media de 200 (124,83 $); invalidación por debajo de 123,19 $; resistencia en la media de 20 (133,50 $)."
+  },
+  "NEM": {
+   "actividad": "minera de oro",
+   "porque": "el mejor balance de las 10: margen operativo del 56 %, deuda del 16 % y PER futuro de 10,7. Un 24 % de recorrido según los analistas.",
+   "riesgos": "cae un 14 % en 3 meses con el oro a la baja y está un 3 % por debajo de su media de 200.",
+   "vigilar": "soporte en la media de 20 (106,11 $); invalidación por debajo de 98,56 $; recuperar la media de 200 (109,91 $) mejoraría mucho la señal."
+  },
+  "AA": {
+   "actividad": "aluminio",
+   "porque": "nueva entre las destacadas: PER futuro de 7,4, caja libre del 9,9 %, ventas +24 % y BPA +106 %. Es la de mayor recorrido según los analistas (+43 %, 13 analistas).",
+   "riesgos": "la más castigada de las 10: un 57 % por debajo de su máximo y un 31 % por debajo de su media de 200. Muy cíclica y volátil (53 %): depende del precio del aluminio y de China.",
+   "vigilar": "soporte en la media de 20 (35,60 $); invalidación por debajo de 33,58 $; recuperar la media de 50 (38,09 $)."
+  },
+  "NFLX": {
+   "actividad": "streaming",
+   "porque": "calidad a precio de saldo: ROE del 53 %, caja libre del 10,1 % de su valor, BPA +48 % y PER futuro de 16,4. Un 35 % de recorrido según 44 analistas.",
+   "riesgos": "−35 % en 12 meses y un 21 % por debajo de su media de 200: la tendencia de fondo sigue siendo bajista.",
+   "vigilar": "soporte en la media de 20 (59,72 $); invalidación por debajo de 57,61 $; recuperar la media de 50 (62,90 $)."
+  },
+  "ANF": {
+   "actividad": "ropa",
+   "porque": "el polo opuesto a Netflix: tendencia alcista fuerte (+53 % en 12 meses, +22 % en el último mes), ROE del 43 %, BPA +62 % y PER futuro de 13,6.",
+   "riesgos": "está un 54 % por encima de su media de 200, muy estirada; los analistas solo le ven un 4 % y es la más volátil de las 10 (65 %).",
+   "vigilar": "soporte en la media de 20 (176,30 $); invalidación por debajo de 163,30 $; máximo anual en 191,37 $."
+  }
+ },
+ "vigilancia": [
+  "**España.** En el corto plazo entran **Iberdrola** (puesto 16, resumen técnico de compra) y **Técnicas Reunidas** (destacada). En el medio plazo, **Grifols** y **Prosegur Cash**, las dos con mucho recorrido según los analistas (+55 % y +30 %) pero con el resumen técnico en venta. En el largo plazo no entra ninguna española: las de mejor nota (Repsol, Amadeus y BBVA) se quedan por debajo de los requisitos. Rovi se queda a las puertas del corto plazo.",
+  "**Tu cartera en el filtro:** solo **Ralph Lauren** entra en una lista (medio plazo, destacada). Nvidia, Alphabet, Santander, Opera y Atlanticus no entran en ningún plazo esta semana. En **Mi cartera** verás que Nvidia, Alphabet, Santander y Opera aparecen como posible oportunidad (caída respaldada por los fundamentales), Ralph Lauren con señal favorable y Atlanticus en “Revisar”.",
+  "**Buenas empresas para esperar a que bajen** (buenos fundamentales, pero RSI por encima de 70): Orange (RSI 80), AppLovin (72) y Jabil (71).",
+  "**Se quedan a las puertas:** en el medio plazo, Cboe, UniCredit y ResMed; en el largo plazo, ExxonMobil, Shell, Valero y Permian Resources (energía, que ya tiene sus 6 plazas).",
+  "**Las más sobrevendidas:** siete de las diez son bancos regionales de EE. UU. o aseguradoras (Hancock Whitney, First Financial, Commerce Bancshares, Prosperity, Home BancShares, SouthState y Globe Life), con el RSI entre 16 y 22. También Kering (Gucci), RH y Dolby. Pasarían a vigilancia si el RSI vuelve a subir de 30."
+ ],
+ "metodo": [
+  "**Universo:** S&P 500, S&P MidCap 400, Nasdaq-100, IBEX 35 y 30 valores más del Mercado Continuo, y unas 250 grandes europeas: 1.235 empresas, de las que 1.210 tenían datos esta semana.",
+  "**Corto plazo:** solo técnico (tendencia, retrocesos, rupturas, MACD, cruces de medias y fuerza relativa). Si pasan más de 40, se muestran las 40 con mejor nota.",
+  "**Medio plazo:** 55 % técnico y 45 % valoración y crecimiento, con requisitos mínimos y un máximo de 30 empresas.",
+  "**Largo plazo:** 60 % calidad, 25 % valoración y 15 % tendencia, con requisitos estrictos de rentabilidad, caja, deuda y precio, nota de al menos 70 sobre 100 y un máximo de 6 por sector y 40 en total.",
+  "**Las 10 más interesantes de cada plazo:** combinan la nota del plazo con el resumen técnico y el potencial según los analistas (si la siguen al menos 5), restan puntos si hay datos dudosos o el RSI pasa de 68, y entran como máximo 2 por sector.",
+  "**Resumen técnico:** precio frente a las medias de 20, 50 y 200 sesiones, RSI y MACD, al estilo de Investing o TradingView."
+ ],
+ "limites": "los fundamentales de Yahoo a veces traen errores o comparan con años atípicos. Desconfía de un PEG por debajo de 0,15 y de un BPA por encima de +200 %.",
+ "cartera": {
+  "detalle": {
+   "Nvidia": "- **Caída fuerte, fundamentales sólidos:** cae un 38 % en 3 meses, pero el negocio sigue disparado (ventas +103 %, BPA +108 %) y cotiza a un PER futuro de solo 8,5, el más bajo de tu cartera junto a Atlanticus. Los 58 analistas que la siguen le ven un 64 % de recorrido.\n- **El rebote ya ha empezado:** +10,7 % esta semana y el resumen técnico sube de Venta fuerte a Neutral tras los buenos resultados de Oracle, que calmaron el miedo al gasto en IA.\n- **Qué podría cambiar la tesis:** varios bancos están recortando objetivos (UBS a 170 $, BofA a 180 $) y UBS lo hizo tras un retraso en la presentación de sus cuentas trimestrales ([Proactive](https://proactiveinvestors.com/companies/news/1103092)). Conviene seguir esa noticia.\n- **Nivel clave:** si cierra por debajo de 125,65 $, el rebote se habría roto.",
+   "Alphabet": "- **Caída con fundamentales sólidos:** cae un 20 % en 3 meses, pero las ventas crecen un 25 %, el ROE es del 44 % y cotiza a un PER futuro de 18,3. Los 55 analistas le ven un 39 % de recorrido, con recomendación media de compra fuerte.\n- **El BPA cae un 26 %**, en parte por pérdidas contables de su inversión en SpaceX, no del negocio ([Simply Wall St](https://simplywall.st/NasdaqGS:GOOGL)).\n- **Ya ganas un 6,6 %** y la zona de 265 $ (tu precio medio) coincide con su nivel de invalidación: es el punto a defender.",
+   "Santander": "- **Caída técnica, negocio fuerte:** la media de 50 sesiones ha cruzado por debajo de la de 200 (cruce de la muerte) y cae un 18 % en 3 meses, arrastrada por toda la banca. Pero el banco dice que su beneficio por acción sube un 25 % en 2026 y The Banker lo ha nombrado mejor banco del mundo ([Santander](https://www.santander.com/es/sala-de-comunicacion/notas-de-prensa/2026/12/santander-premios-the-banker-2026)).\n- **Barato:** PER futuro de 8,3 y un 33 % de recorrido según 21 analistas. La subida de tipos del BCE ayuda a sus márgenes.\n- **El entorno no es perfecto:** el sector financiero cae un 5,5 % en el mes. Estás casi en tu precio de compra (−1,4 %); el nivel a vigilar es 9,77 €.",
+   "Opera": "- **La mayor caída de tu cartera, con la mejor nota:** pierde un 15,9 % desde tu compra, pero tiene la nota de calidad más alta de tus valores (80/100), ventas +25 %, BPA +77 %, sin deuda relevante y un PER futuro de 8,8.\n- **Ya rebota:** +7,8 % esta semana y el resumen técnico mejora de Venta a Neutral. Los 6 analistas que la siguen le ven un 78 % de recorrido.\n- **A tener en cuenta:** es pequeña (unos 1.100 millones), muy volátil (51 %) y la siguen pocos analistas. El nivel a vigilar es 13,41 $.",
+   "Atlanticus": "- **Revisar:** la media de 50 ha cruzado por debajo de la de 200, cae un 5,1 % esta semana y un 19 % en 3 meses, y el resumen técnico sigue en Venta.\n- **Por qué no sale como oportunidad:** aunque es muy barata (PER futuro de 5,4) y crece mucho (ventas +80 % tras comprar Mercury Financial), su nota de calidad (55/100) no llega al mínimo y solo la siguen 4 analistas, pocos para fiarse de su objetivo.\n- **El riesgo específico:** presta a consumidores con peor historial de crédito, que sufren cuando suben los tipos y se enfría el consumo. El nivel a vigilar es 65,22 $.",
+   "Ralph Lauren": "- **Señal favorable:** la media de 50 ha cruzado por encima de la de 200 y el precio ha rebotado en la media de 50 (388,42 $) con 1,6 veces el volumen normal, sin romper la tendencia alcista.\n- **Además:** es la única de tu cartera que pasa un filtro (medio plazo, destacada), con BPA +47 % y un 14 % de recorrido según 17 analistas. Ya ganas un 8,7 %.\n- **A tener en cuenta:** está a un 5 % de su máximo anual (412 $)."
+  },
+  "fichas": {
+   "NVDA": {
+    "tecnico": "resumen Neutral (antes Venta fuerte), RSI 46. Ha recuperado su media de 20 sesiones, pero sigue muy por debajo de la de 50 (173,92 $) y de la de 200 (198,41 $). Cae un 38 % en 3 meses.",
+    "fundamentales": "ventas +103 %, BPA +108 % y un PER futuro de solo 8,5. Por números es la más barata de tu cartera; el mercado la castiga por las dudas sobre el gasto en IA.",
+    "analistas": "58, recomendación media de compra, objetivo medio de 231 $ (+64 %). Pero están recortando objetivos: UBS lo bajó a 170 $ tras un retraso en la presentación de sus cuentas trimestrales ([Proactive](https://proactiveinvestors.com/companies/news/1103092)), y BofA a 180 $ el 14 de diciembre ([Quiver](https://www.quiverquant.com/news/New+Analyst+Forecast%3A+%24NVDA+Given+%24151+Price+Target)).",
+    "noticias": "tocó un mínimo anual de 118,25 $ durante la sesión del 16 de diciembre ([24/7 Wall St.](https://247wallst.com/investing/2026/12/17/nvidia-stock-hits-a-new-low-where-does-the-price-target-stand/)) y desde ahí ha rebotado con los buenos resultados de Oracle.",
+    "niveles": "soporte en la media de 20 (139,31 $); invalidación por debajo de 125,65 $; primera resistencia en la media de 50 (173,92 $)."
+   },
+   "GOOGL": {
+    "tecnico": "resumen Neutral (antes Venta), RSI 49. Encima de su media de 20, debajo de la de 50 (297,31 $) y de la de 200 (333,74 $). Cae un 20 % en 3 meses.",
+    "fundamentales": "ventas +25 %, ROE del 44 % y PER futuro de 18,3. El BPA cae un 26 %, en parte por pérdidas contables de su inversión en SpaceX ([Simply Wall St](https://simplywall.st/NasdaqGS:GOOGL)).",
+    "analistas": "55, recomendación media de compra fuerte, objetivo medio de 391 $ (+39 %). BMO subió su objetivo a 343 $ el 16 de diciembre ([Yahoo Finance](https://finance.yahoo.com/news/bmo-capital-boosts-google-cloud-134215706.html)).",
+    "noticias": "",
+    "niveles": "soporte en la media de 20 (279,47 $); invalidación por debajo de 265,47 $, que coincide con tu precio medio de compra; resistencia en la media de 50 (297,31 $)."
+   },
+   "SAN.MC": {
+    "tecnico": "resumen Venta fuerte, RSI 42, por debajo de sus tres medias (20: 10,52 €; 50: 10,87 €; 200: 11,18 €). Cruce de la muerte esta semana. Cae un 18 % en 3 meses.",
+    "fundamentales": "PER futuro de 8,3, ventas +9 % y dividendo del 2,5 %. Ha subido un 10 % el dividendo a cuenta, hasta 12,7 céntimos por acción ([Santander](https://www.santander.com/es/sala-de-comunicacion/notas-de-prensa/2026/09/santander-aumenta-un-10-por-ciento-el-dividendo-a-cuenta-en-efectivo-de-2026-hasta-12-7-centimos-de-euro-por-accion)).",
+    "analistas": "21, recomendación media de compra, objetivo medio de 13,65 € (+33 %).",
+    "noticias": "",
+    "niveles": "invalidación por debajo de 9,77 €; recuperar la media de 20 (10,52 €) sería la primera mejora."
+   },
+   "RL": {
+    "tecnico": "resumen Neutral, RSI 52, por encima de su media de 200 (370,67 $) y apoyada en la de 50 (388,42 $). Cruce dorado reciente. Sube un 15 % en 3 meses.",
+    "fundamentales": "ventas +9 %, BPA +47 %, ROE del 40 %, PER futuro de 18,5 y PEG de 0,81. Pasa el filtro de medio plazo.",
+    "analistas": "17, recomendación media de compra, objetivo medio de 448 $ (+14 %).",
+    "noticias": "",
+    "niveles": "soporte en la media de 50 (388,42 $); invalidación por debajo de 364,15 $; máximo anual en 412,07 $."
+   },
+   "OPRA": {
+    "tecnico": "resumen Neutral (antes Venta), RSI 52. Encima de su media de 20 (13,58 $), debajo de la de 50 (15,30 $) y de la de 200 (17,07 $, casi tu precio de compra).",
+    "fundamentales": "ventas +25 %, BPA +77 %, PER futuro de 8,8, sin deuda relevante. Nota de largo plazo de 80 sobre 100, pero no entra en el filtro por ser pequeña.",
+    "analistas": "6, recomendación media de compra fuerte, objetivo medio de 25,42 $ (+78 %).",
+    "noticias": "",
+    "niveles": "soporte en la media de 20 (13,58 $); invalidación por debajo de 13,41 $; resistencia en la media de 50 (15,30 $)."
+   },
+   "ATLC": {
+    "tecnico": "resumen Venta, RSI 41, por debajo de sus tres medias (20: 76,46 $; 50: 84,03 $; 200: 84,72 $). Cruce de la muerte reciente. Cae un 11 % en el mes.",
+    "fundamentales": "ventas +80 % y PER futuro de 5,4, el más bajo de tu cartera. ROE del 28 %.",
+    "analistas": "4, recomendación media de compra fuerte, objetivo medio de 129 $ (+76 %). Con tan pocos analistas, el dato pesa poco.",
+    "noticias": "",
+    "niveles": "invalidación por debajo de 65,22 $; recuperar la media de 20 (76,46 $) sería la primera mejora. El mínimo anual está en 47,96 $."
+   }
+  }
+ }
+}
