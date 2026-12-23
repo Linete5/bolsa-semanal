@@ -1,0 +1,62 @@
+name: Analisis semanal de bolsa
+
+on:
+  schedule:
+    - cron: "30 21 * * 5"   # viernes 21:30 UTC = 22:30 en Madrid (invierno)
+  workflow_dispatch: {}      # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  analisis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar librerías
+        run: pip install -r requirements.txt
+
+      - name: Recuperar caché de fundamentales
+        uses: actions/cache@v4
+        with:
+          path: fundamentales_cache.json
+          key: fund-${{ github.run_id }}
+          restore-keys: fund-
+
+      - name: Recuperar historial de la cartera (cifrado)
+        env:
+          CLAVE: ${{ secrets.CLAVE }}
+        run: |
+          if git fetch --depth 1 origin datos 2>/dev/null; then
+            git show origin/datos:datos.tar.gz.enc > /tmp/prev.enc
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CLAVE -in /tmp/prev.enc | tar xz -C /tmp
+            cp /tmp/historial_cartera.json . 2>/dev/null || true
+          fi
+
+      - name: Ejecutar el screener (~1 h)
+        env:
+          CARTERA_JSON: ${{ secrets.CARTERA }}
+        run: python screener.py resultados
+
+      - name: Cifrar y guardar resultados en la rama "datos"
+        env:
+          CLAVE: ${{ secrets.CLAVE }}
+        run: |
+          cp historial_cartera.json resultados/
+          tar czf /tmp/datos.tar.gz -C resultados .
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:CLAVE -in /tmp/datos.tar.gz -out /tmp/datos.tar.gz.enc
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > /tmp/fecha.txt
+          cd /tmp && rm -rf pub && mkdir pub && cd pub
+          git init -q -b datos
+          cp /tmp/datos.tar.gz.enc /tmp/fecha.txt .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "Datos $(cat fecha.txt)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos
