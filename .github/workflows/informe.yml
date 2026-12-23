@@ -34,10 +34,12 @@ jobs:
         env:
           CLAVE: ${{ secrets.CLAVE }}
         run: |
-          if git fetch --depth 1 origin datos 2>/dev/null; then
-            git show origin/datos:datos.tar.gz.enc > /tmp/prev.enc
-            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CLAVE -in /tmp/prev.enc | tar xz -C /tmp
-            cp /tmp/historial_cartera.json . 2>/dev/null || true
+          if git fetch --depth 1 origin datos; then
+            git show FETCH_HEAD:datos.tar.gz.enc > /tmp/prev.enc \
+              && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CLAVE -in /tmp/prev.enc -out /tmp/prev.tar.gz \
+              && tar xzf /tmp/prev.tar.gz -C /tmp ./historial_cartera.json \
+              && cp /tmp/historial_cartera.json . \
+              && echo "Historial recuperado" || echo "Sin historial anterior (se empieza de cero)"
           fi
 
       - name: Ejecutar el screener (~1 h)
