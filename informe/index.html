@@ -153,6 +153,12 @@ td.nm{font-weight:600;white-space:normal;min-width:11em}
 .kv div{border-top:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));padding-top:6px;font-size:13px}
 .kv b{display:block;font-size:20px}
 svg.ch{width:100%;height:280px;display:block;overflow:visible}
+.rg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 4px}
+.rg button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--rule);background:transparent;color:inherit;cursor:pointer}
+.rg button[aria-pressed=true]{background:currentColor}.rg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cartera .rg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.rg .rgv{margin-left:auto;font-size:13px}
+
 .ch text{font-size:12px;font-family:inherit}
 </style>
 <section class="band" id="cartera"><div class="wrap">
@@ -220,7 +226,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(e=>{$('titula
 
 function render(){
  const C=D.contenido;
- $('fecha').textContent='Semana del '+C.semana+' · cierre del '+C.cierre;
+ $('fecha').textContent='Semana al '+C.semana+' · cierre del '+C.cierre;
  $('titular').textContent=C.titular;
  $('entradilla').innerHTML=md(C.entradilla);
  $('universo').textContent=`${nf(D.con_datos,0)} empresas analizadas de EE. UU., España y Europa.`;
@@ -296,25 +302,41 @@ function plazo(id,titulo,hor,cols,limite){
  draw();
 }
 
+const RANGOS=[['1m','1 mes'],['3m','3 meses'],['1a','1 año'],['5a','5 años']];
+function vista(S,r){
+ if(r==='5a'&&S.w&&S.w.c&&S.w.c.length>60)return {...S.w,sem:true};
+ const k=r==='1m'?22:r==='3m'?65:S.c.length;const sl=a=>a?a.slice(-k):a;
+ return {d:sl(S.d),c:sl(S.c),m50:sl(S.m50),m200:sl(S.m200)};
+}
 function grafico(t,svg,lv){
- const s=D.series[t];if(!s)return;
+ const S=D.series[t];if(!S||!svg)return;
+ if(!svg._rango)svg._rango='1a';
+ let bar=svg.previousElementSibling;
+ if(!bar||!bar.classList.contains('rg')){bar=document.createElement('div');bar.className='rg';bar.setAttribute('role','group');bar.setAttribute('aria-label','Periodo del gráfico');svg.before(bar)}
+ bar.innerHTML=RANGOS.filter(([k])=>k!=='5a'||(S.w&&S.w.c&&S.w.c.length>60)).map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${svg._rango===k}">${l}</button>`).join('')+'<span class="rgv"></span>';
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{svg._rango=b.dataset.r;grafico(t,svg,lv)});
+ const s=vista(S,svg._rango);
+ {const c0=s.c.find(x=>x!=null),c1=s.c[s.c.length-1];const v=bar.querySelector('.rgv');if(c0&&c1){const ch=c1/c0-1;v.innerHTML=`<b class="${cls(ch)}">${pc(ch,1)}</b> en ${RANGOS.find(x=>x[0]===svg._rango)[1]}`}}
  const draw=()=>{const W=svg.clientWidth||600,H=280,pl=8,pr=70,pt=10,pb=24,c=s.c,n=c.length;
   const lines=(lv||[]).filter(l=>l.v!=null&&!l.band),bands=(lv||[]).filter(l=>l.band&&l.band[0]!=null);
   const ex=[...(s.m50||[]),...(s.m200||[])].filter(x=>x!=null),all=[...c.filter(x=>x!=null),...ex,...lines.map(l=>l.v),...bands.flatMap(b=>b.band)],lo=Math.min(...all)*.97,hi=Math.max(...all)*1.02;
   const X=i=>pl+i/(n-1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
   const ink=getComputedStyle(svg).color;
   const pth=a=>{let q='';(a||[]).forEach((v,i)=>{if(v!=null)q+=(q?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});return q};const p=pth(c);
-  const meses=[];s.d.forEach((d,i)=>{if(i&&d.slice(5,7)!==s.d[i-1].slice(5,7)&&+d.slice(5,7)%3===1)meses.push(i)});
-  const nm=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const nm=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const R=svg._rango;
+  const meses=[],etq={};s.d.forEach((d,i)=>{if(!i)return;const p=s.d[i-1];
+   if(R==='5a'){if(d.slice(0,4)!==p.slice(0,4)){meses.push(i);etq[i]=d.slice(0,4)}}
+   else if(R==='1m'){if(i%5===0){meses.push(i);etq[i]=+d.slice(8)+' '+nm[+d.slice(5,7)-1]}}
+   else if(d.slice(5,7)!==p.slice(5,7)&&(R==='3m'||+d.slice(5,7)%3===1)){meses.push(i);etq[i]=nm[+d.slice(5,7)-1]+' '+d.slice(2,4)}});
   const ys=lines.map(l=>({...l,y:Y(l.v)})).sort((a,b)=>a.y-b.y);for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<14)ys[i].ly=(ys[i-1].ly??ys[i-1].y)+14;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=bands.map(b=>`<rect x="${pl}" width="${W-pl-pr}" y="${Y(b.band[1])}" height="${Math.max(2,Y(b.band[0])-Y(b.band[1]))}" style="fill:${b.col}" opacity=".28"/><text x="${W-pr+6}" y="${(Y(b.band[0])+Y(b.band[1]))/2+4}" fill="${b.col}" font-weight="600">${esc(b.lab)}</text>`).join('')+meses.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" opacity=".15"/><text x="${X(i)+3}" y="${H-6}" fill="currentColor" opacity=".7">${nm[+s.d[i].slice(5,7)-1]} ${s.d[i].slice(2,4)}</text>`).join('')+
+  svg.innerHTML=bands.map(b=>`<rect x="${pl}" width="${W-pl-pr}" y="${Y(b.band[1])}" height="${Math.max(2,Y(b.band[0])-Y(b.band[1]))}" style="fill:${b.col}" opacity=".28"/><text x="${W-pr+6}" y="${(Y(b.band[0])+Y(b.band[1]))/2+4}" fill="${b.col}" font-weight="600">${esc(b.lab)}</text>`).join('')+meses.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" opacity=".15"/><text x="${X(i)+3}" y="${H-6}" fill="currentColor" opacity=".7">${etq[i]}</text>`).join('')+
    ys.map(l=>`<line x1="${pl}" x2="${W-pr}" y1="${l.y}" y2="${l.y}" stroke="${l.col}" stroke-dasharray="${l.dash||'4 4'}" stroke-width="1.5"/><text x="${W-pr+6}" y="${(l.ly??l.y)+4}" fill="${l.col}" font-weight="600">${esc(l.lab)}</text>`).join('')+
    (s.m50?`<path d="${pth(s.m50)}" fill="none" stroke="var(--teal)" stroke-width="1.5" opacity=".85"/><path d="${pth(s.m200)}" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity=".85"/>`:'')+`<path d="${p}" fill="none" stroke="currentColor" stroke-width="2"/><line id="hl" stroke="currentColor" opacity="0" y1="${pt}" y2="${H-pb}"/><circle id="hc" r="4" fill="currentColor" opacity="0"/><text id="ht" font-weight="600" fill="currentColor"></text><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hz"/>`;
   const hz=svg.querySelector('#hz'),hl=svg.querySelector('#hl'),hc=svg.querySelector('#hc'),ht=svg.querySelector('#ht');
   const mv=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((x-pl)/(W-pl-pr)*(n-1))));if(c[i]==null)return;
    hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.setAttribute('opacity',.4);hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(c[i]));hc.setAttribute('opacity',1);
-   const d=s.d[i];ht.textContent=`${+d.slice(8)} ${nm[+d.slice(5,7)-1]} ${d.slice(0,4)}: ${nf(c[i],2)}`;ht.setAttribute('x',Math.min(X(i)+8,W-pr-150));ht.setAttribute('y',pt+12)};
+   const d=s.d[i];ht.textContent=`${s.sem?'Semana al ':''}${+d.slice(8)} ${nm[+d.slice(5,7)-1]} ${d.slice(0,4)}: ${nf(c[i],2)}`;ht.setAttribute('x',Math.min(X(i)+8,W-pr-150));ht.setAttribute('y',pt+12)};
   hz.onpointermove=mv;hz.onpointerdown=mv;hz.onpointerleave=()=>{hl.setAttribute('opacity',0);hc.setAttribute('opacity',0);ht.textContent=''}};
  if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
 }
@@ -350,7 +372,7 @@ function planHtml(r,pz){
  const m=v=>money(v,r.mon);
  if(pz==='largo'){
   return `<div class="plan"><div><span>Zona de acumulación</span><b>${m(n.lo)} – ${m(n.hi)}</b></div><div><span>Revisar la tesis si cierra por debajo de</span><b class="down">${m(n.revisar)}</b></div><div><span>Objetivo de los analistas</span><b class="up">${m(n.obj)}</b><small>${pc(n.gan_obj)} desde el precio actual</small></div></div>
-  <p>${n.estado==='en_zona'?'El precio está ahora **dentro de la zona de acumulación**: a largo plazo, la técnica habitual es entrar por partes (por ejemplo, en 3 compras separadas semanas) en lugar de todo de golpe.':n.estado==='encima'?`El precio está ${pc(n.dist)} **por encima** de la zona: a largo plazo lo habitual es comprar por partes y reservar munición para posibles caídas hacia ${m(n.hi)}.`:`El precio está **por debajo** de la media de 200 sesiones: solo tiene sentido a largo plazo si los fundamentales siguen intactos.`}</p>
+  <p>${n.estado==='en_zona'?'El precio está ahora **dentro de la zona de acumulación**: a largo plazo, la técnica habitual es entrar por partes (por ejemplo, en 3 compras separadas semanas) en lugar de todo de golpe.':n.estado==='encima'?`El precio está ${pc(n.dist)} **por encima** de la zona: a largo plazo lo habitual es comprar por partes y reservar munición para posibles caídas hacia ${m(n.hi)}.`:r.precio<n.revisar?`El precio ya está **por debajo del nivel de revisión** (${m(n.revisar)}): la tendencia de fondo está rota. A largo plazo solo tendría sentido si los fundamentales siguen intactos y, aun así, lo prudente técnicamente es esperar a que se estabilice.`:`El precio está **por debajo** de la media de 200 sesiones: solo tiene sentido a largo plazo si los fundamentales siguen intactos.`}</p>
   <p class="soft">A largo plazo la salida no la marca un stop ajustado, sino que empeoren los fundamentales (ventas y beneficios a la baja, deuda disparada) o que pierda claramente la media de 200 sesiones.</p>`.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  }
  const est=n.estado==='en_zona'?`<b>Ahora mismo está en zona de entrada.</b>`:n.estado==='encima'?`<b>Está ${pc(n.dist)} por encima de la zona de entrada:</b> lo técnico sería esperar un retroceso hacia ${m(n.hi)} en lugar de perseguir el precio.`:`<b>Está por debajo de la zona:</b> la tendencia se ha debilitado; mejor esperar a que la recupere.`;
@@ -374,7 +396,7 @@ async function ficha(t,pz){
  $('dbody').innerHTML=`<p class="soft" style="margin:0">${esc(t)} · ${esc(r.s)} · ${esc(r.m)}</p><h2 id="dt">${esc(r.n)}</h2><p class="soft">${esc(f.actividad||r.ind)}</p><p>${rchip(r.rt)}</p>
  <h3 class="dh">Puntos de compra y venta</h3>
  <div class="tabs" role="tablist">${Object.keys(PZ).map(k=>`<button class="btn tab" role="tab" data-pz="${k}" aria-selected="${k===pz}">${PZ[k]}</button>`).join('')}</div>
- ${D.series[t]?'<svg class="ch" id="dch"></svg><p class="soft" style="font-size:13px">Último año. Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar). Banda: zona de entrada; líneas discontinuas: stop y objetivos.</p>':img?`<img src="img/${esc(t.replace('.','_'))}.png" alt="Gráfico de ${esc(r.n)}: precio, medias de 20, 50 y 200 sesiones, volumen y RSI">`:''}
+ ${D.series[t]?'<svg class="ch" id="dch"></svg><p class="soft" style="font-size:13px">Elige el periodo arriba. Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar). Banda: zona de entrada; líneas discontinuas: stop y objetivos. Pasa el dedo o el ratón para ver cada cierre.</p>':img?`<img src="img/${esc(t.replace('.','_'))}.png" alt="Gráfico de ${esc(r.n)}: precio, medias de 20, 50 y 200 sesiones, volumen y RSI">`:''}
  <div id="plan"></div>
  <p class="soft" style="font-size:12.5px">Niveles calculados de forma mecánica con medias móviles, volatilidad (ATR), soportes y máximos, como hacen TradingView o Investing. Son una referencia técnica, no una recomendación personal.</p>
  <h3 class="dh">Los números</h3>
@@ -410,7 +432,7 @@ function cartera(){
   return `<div class="pos" id="pos-${esc(r.t.replace('.','_'))}"><div><p class="soft" style="margin:0">${r.orden_peso}.ª posición por peso · ${esc(r.t)}</p><h3>${esc(r.n)}</h3><p>${echip(r.estado)} ${rchip(r.rt)}</p>
    <div class="kv"><div>Precio<b>${money(r.precio,r.mon)}</b></div><div>Rentabilidad<b class="${cls(r.rentabilidad)}">${pc(r.rentabilidad,1)}</b></div><div>Analistas<b>${pc(r.potencial_analistas)}</b></div></div>
    ${r.avisos_oportunidad?.length?`<div class="opbox"><b>Por qué puede ser una oportunidad de recompra</b><ul>${r.avisos_oportunidad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${d?`<ul>${lis(d)}</ul>`:av.length?`<ul>${av.map(([c,x])=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
-   <div><svg class="ch" id="ch-${esc(r.t.replace('.','_'))}" aria-label="Precio de ${esc(r.n)} en el último año"></svg><p class="soft" style="font-size:13px">Último año. Pasa el dedo o el ratón por el gráfico para ver cada cierre.${D.series[r.t]?.m50?' Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar).':''}</p>
+   <div><svg class="ch" id="ch-${esc(r.t.replace('.','_'))}" aria-label="Precio de ${esc(r.n)} en el último año"></svg><p class="soft" style="font-size:13px">Elige el periodo arriba. Pasa el dedo o el ratón por el gráfico para ver cada cierre.${D.series[r.t]?.m50?' Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar).':''}</p>
    <ul>${['tecnico','fundamentales','analistas','noticias','niveles'].filter(k=>f[k]).map(k=>`<li><b>${{tecnico:'Técnico',fundamentales:'Fundamentales',analistas:'Analistas',noticias:'Noticias',niveles:'Niveles'}[k]}:</b> ${md(f[k])}</li>`).join('')}</ul></div></div>`}).join('');
  P.forEach(r=>grafico(r.t,document.getElementById('ch-'+r.t.replace('.','_')),[{v:r.precio_compra,lab:'Tu compra',col:'var(--amber)',dash:'none'},{v:r.nivel_invalidacion,lab:'Invalidación',col:'var(--claret)'},{v:r.soporte,lab:'Soporte',col:'var(--teal)'}]));
  const H=D.historial||{},fs=Object.keys(H).sort(),sem=fs.filter((f,i)=>i===fs.length-1||new Date(fs[i+1])-new Date(f)>3*864e5);

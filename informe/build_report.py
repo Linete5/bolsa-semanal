@@ -171,8 +171,12 @@ def main(res_dir, cont_path, out):
     sp = os.path.join(res_dir, "series.json")
     if os.path.exists(sp):
         os.makedirs(os.path.join(out, "series"), exist_ok=True)
+        enlistas = set()
+        for v in R.values():
+            for w in (v.values() if isinstance(v, dict) else [v]):
+                if isinstance(w, list): enlistas |= {x["ticker"] for x in w if isinstance(x, dict) and x.get("ticker")}
         for t, s in json.load(open(sp)).items():
-            if t in need and t in series: continue
+            if t not in enlistas or (t in need and t in series): continue
             json.dump(s, open(os.path.join(out, "series", t.replace(".", "_") + ".json"), "w"), separators=(",", ":"))
             extra.append(t)
     data = {"series_extra": sorted(extra), "fecha": R.get("fecha"), "ultima_sesion": R.get("ultima_sesion"), "universo": R.get("universo"), "con_datos": R.get("con_datos"),
