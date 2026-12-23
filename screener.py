@@ -595,7 +595,7 @@ def main():
     lista = list(tick)
     print(f"Universo: {len(lista)} valores", flush=True)
     refs = {"EE. UU.": "^GSPC", "España": "^IBEX", "Europa": "^STOXX"}
-    data = yf.download(lista + list(refs.values()) + ["^IXIC", "^VIX"], period="2y", interval="1d",
+    data = yf.download(lista + list(refs.values()) + ["^IXIC", "^VIX"], period="5y", interval="1d",
                        group_by="ticker", auto_adjust=True, threads=True, progress=False)
     idxc = {k: data[k]["Close"].dropna() for k in ["^GSPC", "^IXIC", "^IBEX", "^STOXX", "^VIX"] if k in data}
     filas, hist = [], {}
@@ -694,7 +694,13 @@ def main():
         s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
         c, s50, s200 = c.iloc[-260:], s50.iloc[-260:], s200.iloc[-260:]
         r = lambda x: [None if pd.isna(v) else round(float(v), 3) for v in x]
-        return {"d": [str(i)[:10] for i in c.index], "c": r(c), "m50": r(s50), "m200": r(s200)}
+        out = {"d": [str(i)[:10] for i in c.index], "c": r(c), "m50": r(s50), "m200": r(s200)}
+        # Semanal de 5 años (cierre de cada viernes) para la vista de 5 años
+        cc = hist[t]["Close"].dropna()
+        w = pd.DataFrame({"c": cc, "m50": cc.rolling(50).mean(), "m200": cc.rolling(200).mean(), "f": cc.index},
+                         index=cc.index).resample("W-FRI").last().dropna(subset=["c"])
+        out["w"] = {"d": [str(i)[:10] for i in w["f"]], "c": r(w["c"]), "m50": r(w["m50"]), "m200": r(w["m200"])}
+        return out
     principales = set(sum([list(v.index) for v in dest.values()], [])) | set(CARTERA)
     todas = set(hist)  # todas las del universo: la página solo usa las de sus listas
     series_todas = {}
