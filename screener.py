@@ -17,7 +17,10 @@ os.makedirs(f"{OUT}/graficos", exist_ok=True)
 
 # ---------------- Tu cartera (ticker: precio medio de compra), ordenada por peso ----------------
 # Para cambiarla, edita esta lista. None = precio de compra desconocido.
-CARTERA = json.loads(os.environ.get("CARTERA_JSON", "{}"))
+CARTERA = {}
+# En GitHub la cartera llega por un secreto (CARTERA_JSON) para no dejarla a la vista.
+if os.environ.get("CARTERA_JSON"):
+    CARTERA = json.loads(os.environ["CARTERA_JSON"])
 
 # ---------------- Universo ----------------
 SP500_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
@@ -684,16 +687,24 @@ def main():
     res["cartera"] = cart
     h = guardar_historial(res["fecha"], cart)
     res["historial_cartera"] = {k: h[k] for k in sorted(h)[-12:]}
-    # Series de precios para los gráficos interactivos (destacadas y cartera)
-    series = {}
-    for t in set(sum([list(v.index) for v in dest.values()], [])) | set(CARTERA):
-        if t not in hist: continue
+    # Series de precios para los gráficos interactivos.
+    # resultados.json lleva las de destacadas y cartera; series.json, las de todo el universo.
+    def serie(t):
         c = hist[t]["Close"].dropna()
         s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
         c, s50, s200 = c.iloc[-260:], s50.iloc[-260:], s200.iloc[-260:]
         r = lambda x: [None if pd.isna(v) else round(float(v), 3) for v in x]
-        series[t] = {"d": [str(i)[:10] for i in c.index], "c": r(c), "m50": r(s50), "m200": r(s200)}
-    res["series"] = series
+        return {"d": [str(i)[:10] for i in c.index], "c": r(c), "m50": r(s50), "m200": r(s200)}
+    principales = set(sum([list(v.index) for v in dest.values()], [])) | set(CARTERA)
+    todas = set(hist)  # todas las del universo: la página solo usa las de sus listas
+    series_todas = {}
+    for t in todas:
+        if t in hist:
+            try: series_todas[t] = serie(t)
+            except Exception as e: print(f"  sin serie {t}: {e}")
+    res["series"] = {t: s for t, s in series_todas.items() if t in principales}
+    json.dump(series_todas, open(f"{OUT}/series.json", "w"), separators=(",", ":"))
+    print(f"  series para {len(series_todas)} acciones")
     json.dump(res, open(f"{OUT}/resultados.json", "w"), ensure_ascii=False, indent=1, default=str)
     print(f"OK {OUT}/resultados.json  ({(time.time() - t0) / 60:.1f} min)")
 
