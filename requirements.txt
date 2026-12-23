@@ -1,0 +1,6 @@
+yfinance>=0.2.50
+pandas
+numpy
+matplotlib
+lxml
+requests
