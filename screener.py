@@ -17,7 +17,7 @@ os.makedirs(f"{OUT}/graficos", exist_ok=True)
 
 # ---------------- Tu cartera (ticker: precio medio de compra), ordenada por peso ----------------
 # Para cambiarla, edita esta lista. None = precio de compra desconocido.
-CARTERA = {"NVDA": 152, "GOOGL": 265, "SAN.MC": 10.4, "RL": 360, "OPRA": 17, "ATLC": 77}
+CARTERA = json.loads(os.environ.get("CARTERA_JSON", "{}"))
 
 # ---------------- Universo ----------------
 SP500_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
