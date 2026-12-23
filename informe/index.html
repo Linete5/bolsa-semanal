@@ -190,6 +190,14 @@ svg.ch{width:100%;height:280px;display:block;overflow:visible}
 .dgrid div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--soft)}
 .dgrid b{display:block;font-size:18px;color:var(--ink)}
 .dtx h4{font-size:15px;margin:14px 0 2px;color:var(--teal)}
+.dh{font-size:20px;margin:26px 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+.gh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:12px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0;padding:12px;background:var(--paper);border:1px solid var(--rule)}
+@media(max-width:700px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan div{font-size:12.5px;color:var(--soft)}.plan span{display:block}.plan b{display:block;font-size:17px;color:var(--ink);margin-top:2px}.plan b.up{color:var(--up)}.plan b.down{color:var(--down)}.plan small{display:block;font-size:12px}
+#dbody .dtx ul{padding-left:1.1em}#dbody .dtx li{margin-bottom:.3em}
+
 </style>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="dt"><div id="dlg"><button class="btn x" id="cerrar" aria-label="Cerrar">Cerrar</button><div id="dbody"></div></div></div>
 
@@ -284,15 +292,15 @@ function plazo(id,titulo,hor,cols,limite){
  $('m-'+id).onchange=e=>{st.m=e.target.value;draw()};
  $('d-'+id).onclick=e=>{st.solo=!st.solo;e.target.setAttribute('aria-pressed',st.solo);e.target.style.background=st.solo?'var(--rule)':'';draw()};
  const a=$('a-'+id);if(a)a.onclick=()=>{st.todas=!st.todas;a.textContent=st.todas?`Ver solo las ${limite} mejores`:`Ver las ${L.length}`;draw()};
- sec.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t&&!e.target.closest('a'))ficha(t.dataset.t)});
+ sec.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t&&!e.target.closest('a'))ficha(t.dataset.t,id)});
  draw();
 }
 
 function grafico(t,svg,lv){
  const s=D.series[t];if(!s)return;
  const draw=()=>{const W=svg.clientWidth||600,H=280,pl=8,pr=70,pt=10,pb=24,c=s.c,n=c.length;
-  const lines=(lv||[]).filter(l=>l.v!=null);
-  const ex=[...(s.m50||[]),...(s.m200||[])].filter(x=>x!=null),all=[...c.filter(x=>x!=null),...ex,...lines.map(l=>l.v)],lo=Math.min(...all)*.97,hi=Math.max(...all)*1.02;
+  const lines=(lv||[]).filter(l=>l.v!=null&&!l.band),bands=(lv||[]).filter(l=>l.band&&l.band[0]!=null);
+  const ex=[...(s.m50||[]),...(s.m200||[])].filter(x=>x!=null),all=[...c.filter(x=>x!=null),...ex,...lines.map(l=>l.v),...bands.flatMap(b=>b.band)],lo=Math.min(...all)*.97,hi=Math.max(...all)*1.02;
   const X=i=>pl+i/(n-1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
   const ink=getComputedStyle(svg).color;
   const pth=a=>{let q='';(a||[]).forEach((v,i)=>{if(v!=null)q+=(q?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});return q};const p=pth(c);
@@ -300,7 +308,7 @@ function grafico(t,svg,lv){
   const nm=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const ys=lines.map(l=>({...l,y:Y(l.v)})).sort((a,b)=>a.y-b.y);for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<14)ys[i].ly=(ys[i-1].ly??ys[i-1].y)+14;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=meses.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" opacity=".15"/><text x="${X(i)+3}" y="${H-6}" fill="currentColor" opacity=".7">${nm[+s.d[i].slice(5,7)-1]} ${s.d[i].slice(2,4)}</text>`).join('')+
+  svg.innerHTML=bands.map(b=>`<rect x="${pl}" width="${W-pl-pr}" y="${Y(b.band[1])}" height="${Math.max(2,Y(b.band[0])-Y(b.band[1]))}" style="fill:${b.col}" opacity=".28"/><text x="${W-pr+6}" y="${(Y(b.band[0])+Y(b.band[1]))/2+4}" fill="${b.col}" font-weight="600">${esc(b.lab)}</text>`).join('')+meses.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H-pb}" stroke="currentColor" opacity=".15"/><text x="${X(i)+3}" y="${H-6}" fill="currentColor" opacity=".7">${nm[+s.d[i].slice(5,7)-1]} ${s.d[i].slice(2,4)}</text>`).join('')+
    ys.map(l=>`<line x1="${pl}" x2="${W-pr}" y1="${l.y}" y2="${l.y}" stroke="${l.col}" stroke-dasharray="${l.dash||'4 4'}" stroke-width="1.5"/><text x="${W-pr+6}" y="${(l.ly??l.y)+4}" fill="${l.col}" font-weight="600">${esc(l.lab)}</text>`).join('')+
    (s.m50?`<path d="${pth(s.m50)}" fill="none" stroke="var(--teal)" stroke-width="1.5" opacity=".85"/><path d="${pth(s.m200)}" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity=".85"/>`:'')+`<path d="${p}" fill="none" stroke="currentColor" stroke-width="2"/><line id="hl" stroke="currentColor" opacity="0" y1="${pt}" y2="${H-pb}"/><circle id="hc" r="4" fill="currentColor" opacity="0"/><text id="ht" font-weight="600" fill="currentColor"></text><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hz"/>`;
   const hz=svg.querySelector('#hz'),hl=svg.querySelector('#hl'),hc=svg.querySelector('#hc'),ht=svg.querySelector('#ht');
@@ -308,20 +316,85 @@ function grafico(t,svg,lv){
    hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.setAttribute('opacity',.4);hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(c[i]));hc.setAttribute('opacity',1);
    const d=s.d[i];ht.textContent=`${+d.slice(8)} ${nm[+d.slice(5,7)-1]} ${d.slice(0,4)}: ${nf(c[i],2)}`;ht.setAttribute('x',Math.min(X(i)+8,W-pr-150));ht.setAttribute('y',pt+12)};
   hz.onpointermove=mv;hz.onpointerdown=mv;hz.onpointerleave=()=>{hl.setAttribute('opacity',0);hc.setAttribute('opacity',0);ht.textContent=''}};
- const ro=new ResizeObserver(draw);ro.observe(svg);
+ if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
 }
 
-function ficha(t){
+const PZ={corto:'Corto plazo',medio:'Medio plazo',largo:'Largo plazo'};
+function txtTec(r){
+ const o=[],p=r.precio;
+ if(r.sma50&&r.sma200){o.push(p>r.sma200&&r.sma50>r.sma200?`Tendencia de fondo **alcista**: cotiza ${pc(r.dist_sma200)} sobre la media de 200 sesiones y la de 50 está por encima de la de 200${r.golden_reciente?' (cruce dorado reciente)':''}.`:p<r.sma200&&r.sma50<r.sma200?`Tendencia de fondo **bajista**: cotiza ${pc(r.dist_sma200)} respecto a la media de 200 y la de 50 está por debajo.`:`Tendencia de fondo **mixta**: el precio está ${pc(r.dist_sma200)} respecto a la media de 200 sesiones y las medias aún no confirman dirección.`)}
+ if(r.sma20)o.push(p>=r.sma20?`A corto plazo aguanta por encima de la media de 20 (${nf(r.sma20,2)}).`:`A corto plazo ha retrocedido por debajo de la media de 20 (${nf(r.sma20,2)}), un descanso dentro de la tendencia mientras no pierda la de 50.`);
+ if(r.rsi!=null){const d=r.rsi_prev!=null?(r.rsi>r.rsi_prev?' y subiendo':' y bajando'):'';o.push(`RSI en ${nf(r.rsi,0)}${d}: ${r.rsi>70?'zona de sobrecompra, el impulso está muy estirado':r.rsi<30?'zona de sobreventa, puede haber rebote técnico':r.rsi>=50?'impulso comprador sano, sin excesos':'impulso flojo, todavía sin fuerza compradora'}.`)}
+ if(r.macd_hist!=null)o.push(r.macd_hist>0&&r.macd_hist_prev<=0?'El MACD acaba de girar al alza (señal de compra técnica).':r.macd_hist<0&&r.macd_hist_prev>=0?'El MACD acaba de girar a la baja (pierde impulso).':r.macd_hist>0?'El MACD sigue en terreno positivo.':'El MACD sigue en terreno negativo.');
+ if(r.vol_ratio!=null)o.push(r.vol_ratio>1.5?`El volumen de la última semana es ${nf(r.vol_ratio,1)} veces el normal: hay interés fuerte detrás del movimiento.`:r.vol_ratio<0.7?'El volumen es bajo: el movimiento tiene poca participación.':'Volumen normal.');
+ if(r.fuerza_rel_3m!=null)o.push(`En 3 meses lo ha hecho ${pc(r.fuerza_rel_3m)} frente a su mercado${r.fuerza_rel_3m>0?' (fuerza relativa positiva)':''}.`);
+ if(r.dist_max52!=null)o.push(r.dist_max52>-0.03?'Está prácticamente en máximos del año: sin resistencias cercanas por encima.':`Está ${pc(-r.dist_max52,0,false)} por debajo de su máximo anual (${nf(r.resistencia_max52,2)}).`);
+ if(r.atr_pct!=null)o.push(`Se mueve de media un ${nf(r.atr_pct*100,1)} % al día${r.atr_pct>0.04?': valor volátil, conviene un stop más holgado y posiciones más pequeñas':''}.`);
+ return o.join(' ');
+}
+function txtFund(r){
+ const o=[];
+ const val=[r.per!=null?`PER ${nf(r.per,1)}`:null,r.per_fwd!=null?`PER futuro ${nf(r.per_fwd,1)}`:null,r.peg!=null?`PEG ${nf(r.peg,2)}`:null,r.ev_ebitda!=null?`EV/EBITDA ${nf(r.ev_ebitda,1)}`:null].filter(Boolean);
+ if(val.length)o.push(`**Valoración:** ${val.join(', ')}. ${r.peg!=null?(r.peg<1?'El PEG por debajo de 1 indica que el precio es bajo para lo que crece.':r.peg<2?'Precio razonable para su crecimiento.':'Se paga caro su crecimiento.'):''}${r.per_fwd&&r.per&&r.per_fwd<r.per?' El mercado espera que los beneficios suban (PER futuro menor que el actual).':''}`);
+ if(r.crec_ingresos!=null||r.crec_bpa!=null)o.push(`**Crecimiento:** ventas ${pc(r.crec_ingresos)} y beneficio por acción ${pc(r.crec_bpa)} en el último año.${r.crec_bpa>2?' (dato de BPA muy alto: puede venir de una comparación con un año malo o de extraordinarios)':''}`);
+ const rent=[r.roe!=null?`ROE ${pc(r.roe,0,false)}`:null,r.margen_bruto!=null?`margen bruto ${pc(r.margen_bruto,0,false)}`:null,r.margen_op!=null?`margen operativo ${pc(r.margen_op,0,false)}`:null,r.margen_neto!=null?`margen neto ${pc(r.margen_neto,0,false)}`:null].filter(Boolean);
+ if(rent.length)o.push(`**Rentabilidad:** ${rent.join(', ')}.${r.roe>0.2?' Negocio muy rentable sobre su capital.':r.roe!=null&&r.roe<0.08?' Rentabilidad sobre el capital baja.':''}`);
+ const bal=[r.deuda_capital!=null?`deuda del ${nf(r.deuda_capital,0)} % del patrimonio`:null,r.liquidez!=null?`liquidez ${nf(r.liquidez,1)}`:null,r.fcf_yield!=null?`rentabilidad por flujo de caja ${pc(r.fcf_yield,1,false)}`:null].filter(Boolean);
+ if(bal.length)o.push(`**Balance:** ${bal.join(', ')}.${r.deuda_capital>150?' Endeudamiento alto: más sensible a tipos de interés y a una crisis.':r.deuda_capital!=null&&r.deuda_capital<50?' Balance sólido.':''}`);
+ if(r.div)o.push(`**Dividendo:** ${nf(r.div,1)} %${r.payout?` (reparte el ${pc(r.payout,0,false)} del beneficio)`:''}.`);
+ if(r.objetivo)o.push(`**Analistas:** ${r.n_analistas==null?'—':nf(r.n_analistas,0)} analistas con precio objetivo medio de ${nf(r.objetivo,2)} (${pc(r.potencial_analistas)})${r.rec?`, consenso «${esc({strong_buy:'compra fuerte',buy:'compra',hold:'mantener',sell:'venta',underperform:'peor que el mercado',strong_sell:'venta fuerte'}[r.rec]||r.rec)}»`:''}.`);
+ return o.map(x=>`<p>${md(x)}</p>`).join('');
+}
+function planHtml(r,pz){
+ const n=r.niv&&r.niv[pz];if(!n)return'<p class="soft">Sin datos suficientes para calcular niveles.</p>';
+ const m=v=>money(v,r.mon);
+ if(pz==='largo'){
+  return `<div class="plan"><div><span>Zona de acumulación</span><b>${m(n.lo)} – ${m(n.hi)}</b></div><div><span>Revisar la tesis si cierra por debajo de</span><b class="down">${m(n.revisar)}</b></div><div><span>Objetivo de los analistas</span><b class="up">${m(n.obj)}</b><small>${pc(n.gan_obj)} desde el precio actual</small></div></div>
+  <p>${n.estado==='en_zona'?'El precio está ahora **dentro de la zona de acumulación**: a largo plazo, la técnica habitual es entrar por partes (por ejemplo, en 3 compras separadas semanas) en lugar de todo de golpe.':n.estado==='encima'?`El precio está ${pc(n.dist)} **por encima** de la zona: a largo plazo lo habitual es comprar por partes y reservar munición para posibles caídas hacia ${m(n.hi)}.`:`El precio está **por debajo** de la media de 200 sesiones: solo tiene sentido a largo plazo si los fundamentales siguen intactos.`}</p>
+  <p class="soft">A largo plazo la salida no la marca un stop ajustado, sino que empeoren los fundamentales (ventas y beneficios a la baja, deuda disparada) o que pierda claramente la media de 200 sesiones.</p>`.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ }
+ const est=n.estado==='en_zona'?`<b>Ahora mismo está en zona de entrada.</b>`:n.estado==='encima'?`<b>Está ${pc(n.dist)} por encima de la zona de entrada:</b> lo técnico sería esperar un retroceso hacia ${m(n.hi)} en lugar de perseguir el precio.`:`<b>Está por debajo de la zona:</b> la tendencia se ha debilitado; mejor esperar a que la recupere.`;
+ const conf=n.confirmacion?` Ha retrocedido bajo la ${esc(n.base)}; la entrada gana fiabilidad si vuelve a cerrar por encima de ${m(n.confirmacion)}.`:'';
+ const rup=n.ruptura?` Alternativa: entrada por <b>ruptura</b> si cierra por encima de ${m(n.ruptura)} (máximo anual) con volumen alto.`:'';
+ const rr=n.rr>=2?'buena: lo que se puede ganar hasta el objetivo 1 es al menos el doble de lo que se arriesga':n.rr>=1.3?'aceptable':'pobre: hasta el objetivo 1 se gana poco para lo que se arriesga; técnicamente no compensa entrar aquí';
+ return `<div class="plan"><div><span>Zona de entrada</span><b>${m(n.lo)} – ${m(n.hi)}</b><small>en torno a la ${esc(n.base)}</small></div><div><span>Stop (salida si cae)</span><b class="down">${m(n.stop)}</b><small>${pc(n.perdida,1)} desde la entrada</small></div><div><span>Objetivo 1 · venta parcial</span><b class="up">${m(n.o1)}</b><small>${pc(n.gan1,1)}</small></div><div><span>Objetivo 2</span><b class="up">${m(n.o2)}</b><small>${pc(n.gan2,1)}</small></div><div><span>Beneficio / riesgo</span><b>${nf(n.rr,1)} a 1</b></div></div>
+ <p>${est}${conf}${rup}</p>
+ <p>La relación beneficio/riesgo es <b>${rr}</b>. La técnica habitual: vender una parte en el objetivo 1 y subir entonces el stop al precio de entrada, para dejar correr el resto hacia el objetivo 2 sin riesgo de pérdida.</p>
+ <p><b>Escenarios desde el centro de la zona:</b> si llega al objetivo 1, ${pc(n.gan1,1)}; si salta el stop, ${pc(n.perdida,1)}.</p>`;
+}
+async function ficha(t,pz){
  const r=ROWS[t]||D.cartera.find(c=>c.t===t);if(!r)return;
+ if(!D.series[t]&&(D.series_extra||[]).includes(t)){try{const q=await fetch('series/'+t.replace('.','_')+'.json');if(q.ok)D.series[t]=await q.json()}catch(e){}}
+ pz=pz||r._p||'medio';
  const f=D.contenido.fichas[t]||{},img=D.imagenes.includes(t.replace('.','_')+'.png');
- const kv=[['Precio',money(r.precio,r.mon)],['RSI',nf(r.rsi,0)],['3 meses',pc(r.ret_3m)],['12 meses',pc(r.ret_12m)],['PER futuro',nf(r.per_fwd)],['PEG',nf(r.peg,2)],['Ventas',pc(r.crec_ingresos)],['BPA',pc(r.crec_bpa)],['ROE',pc(r.roe,0,false)],['Margen op.',pc(r.margen_op,0,false)],['Dividendo',r.div==null?'—':nf(r.div,1)+' %'],['Analistas',pc(r.potencial_analistas)+' ('+(r.n_analistas==null?'—':nf(r.n_analistas,0))+')']];
+ const grupos=[['Cotización',[['Precio',money(r.precio,r.mon)],['1 semana',pc(r.ret_1s,1)],['1 mes',pc(r.ret_1m,1)],['3 meses',pc(r.ret_3m)],['6 meses',pc(r.ret_6m)],['12 meses',pc(r.ret_12m)],['RSI',nf(r.rsi,0)],['Volatilidad anual',pc(r.volatilidad,0,false)]]],
+  ['Valoración',[['PER',nf(r.per)],['PER futuro',nf(r.per_fwd)],['PEG',nf(r.peg,2)],['EV/EBITDA',nf(r.ev_ebitda)],['Precio/valor contable',nf(r.p_vc)],['Capitalización',r.cap?nf(r.cap/1e9,1)+' mil M':'—'],['Dividendo',r.div==null?'—':nf(r.div,1)+' %'],['Beta',nf(r.beta,2)]]],
+  ['Negocio y balance',[['Ventas',pc(r.crec_ingresos)],['BPA',pc(r.crec_bpa)],['ROE',pc(r.roe,0,false)],['Margen operativo',pc(r.margen_op,0,false)],['Margen neto',pc(r.margen_neto,0,false)],['Deuda / patrimonio',r.deuda_capital==null?'—':nf(r.deuda_capital,0)+' %'],['Flujo de caja (rent.)',pc(r.fcf_yield,1,false)],['Analistas',pc(r.potencial_analistas)+' ('+(r.n_analistas==null?'—':nf(r.n_analistas,0))+')']]]];
+ const sen=[...new Set([...(r.sen||[]),...(r.nmed||[]),...(r.nlar||[])])];
  $('dbody').innerHTML=`<p class="soft" style="margin:0">${esc(t)} · ${esc(r.s)} · ${esc(r.m)}</p><h2 id="dt">${esc(r.n)}</h2><p class="soft">${esc(f.actividad||r.ind)}</p><p>${rchip(r.rt)}</p>
- ${D.series[t]?'<svg class="ch" id="dch"></svg><p class="soft" style="font-size:13px">Último año. Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar).</p>':img?`<img src="img/${esc(t.replace('.','_'))}.png" alt="Gráfico de ${esc(r.n)}: precio, medias de 20, 50 y 200 sesiones, volumen y RSI">`:''}
- <div class="dgrid">${kv.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
- <div class="dtx">${f.porque?`<h4>Por qué la elijo</h4><p>${md(f.porque)}</p>`:''}${f.riesgos?`<h4>Riesgos</h4><p>${md(f.riesgos)}</p>`:''}${f.vigilar?`<h4>Qué vigilar</h4><p>${md(f.vigilar)}</p>`:''}
- <h4>Niveles</h4><p>Soporte ${nf(r.soporte,2)} · invalidación ${nf(r.nivel_invalidacion,2)} · máximo anual ${nf(r.resistencia_max52,2)} · medias de 50 y 200: ${nf(r.sma50,2)} y ${nf(r.sma200,2)}</p></div>`;
+ <h3 class="dh">Puntos de compra y venta</h3>
+ <div class="tabs" role="tablist">${Object.keys(PZ).map(k=>`<button class="btn tab" role="tab" data-pz="${k}" aria-selected="${k===pz}">${PZ[k]}</button>`).join('')}</div>
+ ${D.series[t]?'<svg class="ch" id="dch"></svg><p class="soft" style="font-size:13px">Último año. Líneas finas: media de 50 (verde azulado) y de 200 sesiones (ámbar). Banda: zona de entrada; líneas discontinuas: stop y objetivos.</p>':img?`<img src="img/${esc(t.replace('.','_'))}.png" alt="Gráfico de ${esc(r.n)}: precio, medias de 20, 50 y 200 sesiones, volumen y RSI">`:''}
+ <div id="plan"></div>
+ <p class="soft" style="font-size:12.5px">Niveles calculados de forma mecánica con medias móviles, volatilidad (ATR), soportes y máximos, como hacen TradingView o Investing. Son una referencia técnica, no una recomendación personal.</p>
+ <h3 class="dh">Los números</h3>
+ ${grupos.map(([g,kv])=>`<h4 class="gh">${g}</h4><div class="dgrid">${kv.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>`).join('')}
+ <h3 class="dh">Análisis</h3>
+ <div class="dtx">${f.porque?`<h4>Por qué la elijo</h4><p>${md(f.porque)}</p>`:''}
+ <h4>Análisis técnico</h4>${f.tecnico?`<p>${md(f.tecnico)}</p>`:''}<p>${md(txtTec(r))}</p>
+ <h4>Análisis fundamental</h4>${f.fundamental?`<p>${md(f.fundamental)}</p>`:''}${txtFund(r)}
+ ${f.catalizadores?`<h4>Próximos catalizadores</h4><p>${md(f.catalizadores)}</p>`:''}
+ ${f.riesgos?`<h4>Riesgos</h4><p>${md(f.riesgos)}</p>`:''}${f.vigilar?`<h4>Qué vigilar</h4><p>${md(f.vigilar)}</p>`:''}
+ ${sen.length?`<h4>Señales que ha detectado el filtro</h4><ul>${sen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
  $('ov').classList.add('open');$('cerrar').focus();
- if(D.series[t])grafico(t,$('dch'),[{v:r.nivel_invalidacion,lab:'Invalidación',col:'var(--claret)'},{v:r.soporte,lab:'Soporte',col:'var(--teal)'}]);
+ const pinta=k=>{$('plan').innerHTML=planHtml(r,k);$('dbody').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.pz===k));
+  const n=r.niv&&r.niv[k];if(!D.series[t]||!n)return;
+  const lv=k==='largo'?[{band:[n.lo,n.hi],lab:'Acumular',col:'var(--teal)'},{v:n.revisar,lab:'Revisar',col:'var(--claret)'},{v:n.obj,lab:'Obj. analistas',col:'var(--teal)'}]
+   :[{band:[n.lo,n.hi],lab:'Entrada',col:'var(--teal)'},{v:n.stop,lab:'Stop',col:'var(--claret)'},{v:n.o1,lab:'Objetivo 1',col:'var(--teal)'},{v:n.o2,lab:'Objetivo 2',col:'var(--teal)',dash:'2 4'}];
+  if(r.precio_compra)lv.push({v:r.precio_compra,lab:'Tu compra',col:'var(--amber)',dash:'none'});
+  grafico(t,$('dch'),lv)};
+ $('dbody').querySelectorAll('.tab').forEach(b=>b.onclick=()=>pinta(b.dataset.pz));
+ pinta(pz);
 }
 const cerrar=()=>$('ov').classList.remove('open');
 $('cerrar').onclick=cerrar;$('ov').onclick=e=>{if(e.target.id==='ov')cerrar()};
