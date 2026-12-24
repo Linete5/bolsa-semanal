@@ -3,7 +3,7 @@ name: Analisis semanal de bolsa
 on:
   schedule:
     - cron: "30 21 * * 5"   # viernes 21:30 UTC = 22:30 en Madrid (invierno)
-      - cron: "20 18 24 12 *" # excepcional: 24 dic, 19:20 en Madrid
+    - cron: "20 18 24 12 *" # excepcional: 24 dic, 19:20 en Madrid
   workflow_dispatch: {}      # botón "Run workflow" para lanzarlo a mano
 
 permissions:
